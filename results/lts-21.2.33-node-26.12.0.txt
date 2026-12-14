@@ -1,0 +1,14 @@
+node v26.12.0
+
+AngularAppEngine on node:http (src/server.engine.ts)
+  GET /shop/1   -> HTTP 200                   process: alive
+  GET /shop/999 -> HTTP 200                   process: EXITED with code 1
+  GET /shop/1   -> no response (ECONNREFUSED) process: EXITED with code 1
+  log: ERROR TypeError: Cannot read properties of undefined (reading 'name') | TypeError: Cannot read properties of undefined (reading 'unsubscribe')
+
+AngularNodeAppEngine + Express (src/server.ts, as generated)
+  GET /shop/1   -> HTTP 200                   process: alive
+  GET /shop/999 -> HTTP 200                   process: alive
+  GET /shop/1   -> HTTP 200                   process: alive
+  log: ERROR TypeError: Cannot read properties of undefined (reading 'name') | uncaughtException TypeError: Cannot read properties of undefined (reading 'unsubscribe')
+

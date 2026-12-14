@@ -1,0 +1,14 @@
+node v26.12.0
+
+AngularAppEngine on node:http (src/server.engine.ts)
+  GET /shop/1   -> HTTP 200                   process: alive
+  GET /shop/999 -> HTTP 200                   process: alive
+  GET /shop/1   -> HTTP 200                   process: alive
+  log: ERROR TypeError: Cannot read properties of undefined (reading 'name') | An error occurred while destroying the platform. TypeError: Cannot read properties of undefined (reading 'unsubscribe')
+
+AngularNodeAppEngine + Express (src/server.ts, as generated)
+  GET /shop/1   -> HTTP 200                   process: alive
+  GET /shop/999 -> HTTP 200                   process: alive
+  GET /shop/1   -> HTTP 200                   process: alive
+  log: ERROR TypeError: Cannot read properties of undefined (reading 'name') | An error occurred while destroying the platform. TypeError: Cannot read properties of undefined (reading 'unsubscribe')
+

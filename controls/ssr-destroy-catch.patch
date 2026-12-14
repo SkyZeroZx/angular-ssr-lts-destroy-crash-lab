@@ -1,0 +1,21 @@
+--- a/node_modules/@angular/ssr/fesm2022/ssr.mjs
++++ b/node_modules/@angular/ssr/fesm2022/ssr.mjs
+@@ -200,10 +200,15 @@
+ function asyncDestroyPlatform(platformRef) {
+   return new Promise(resolve => {
+     setTimeout(() => {
+-      if (!platformRef.destroyed) {
+-        platformRef.destroy();
++      try {
++        if (!platformRef.destroyed) {
++          platformRef.destroy();
++        }
++      } catch (error) {
++        console.error('An error occurred while destroying the platform.', error);
++      } finally {
++        resolve();
+       }
+-      resolve();
+     }, 0);
+   });
+ }

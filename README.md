@@ -88,7 +88,7 @@ AngularNodeAppEngine + Express (src/server.ts, as generated)
   log: ERROR TypeError: Cannot read properties of undefined (reading 'name') | uncaughtException TypeError: Cannot read properties of undefined (reading 'unsubscribe')
 ```
 
-Node 22.23.3 and 26.12.0 print the same ([results](results)). In 40 more runs on Node 24.20.0 the `AngularAppEngine` process exited 40 times, once before the response body was complete.
+Node 22.23.3 and 26.12.0 print the same ([results](results)). In 120 more runs on Node 24.20.0 the `AngularAppEngine` process exited 120 times. In 16 of them it exited before the body of `/shop/999` was complete, and that line reads `HTTP 200, cut`.
 
 ## Controls
 
@@ -115,7 +115,7 @@ Node 22.23.3 and 26.12.0 print the same ([results](results)). In 40 more runs on
   process.on('uncaughtException', (error) => console.error('uncaughtException', error));
   ```
 
-- A zone.js app, with `zone.js` 0.15.1 in `polyfills` and `provideZoneChangeDetection()`: the same as zoneless on both entries.
+- A zone.js app, with `zone.js` in `polyfills` and `provideZoneChangeDetection({ eventCoalescing: true })` as `ng new --zoneless=false` generates them: the same as zoneless on both entries, with `zone.js` 0.16.4 (what it installs) and 0.15.1.
 - `/shop/1`, an id that exists: alive, it's the first and the third request of every run.
 
 Measured 2026-12-14: `@angular/ssr`, `@angular/build` and `@angular/cli` 21.2.33, Angular 21.2.27, express 5.3.0, Node 22.23.3, 24.20.0 and 26.12.0 on Linux. Control: `@angular/ssr`, `@angular/build` and `@angular/cli` 22.3.1, Angular 22.3.3.
